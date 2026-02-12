@@ -130,6 +130,56 @@ See **`ingest-ghl-help.md`** for full agent instructions. See **`extract-youtube
 
 ---
 
+## What Agents Do With Every Prompt
+
+Agents operating in this project (per `.cursorrules`) follow this behavior on **every** prompt:
+
+### Before Building or Answering Implementation Questions
+
+1. **Review vision first** — Read `/docs/00-vision/` (product vision, core features, use cases, UX, success metrics)
+2. **Load context** — OBJECTIVE.md, ARCHITECTURE.md, STATE-MODEL.md, memory/
+3. **Consult reference docs** — Check 04-how-to INDEX and 05-official-docs GHL-HELP-INDEX before answering GHL setup questions
+
+### Before Building Anything
+
+- **Ask:** "What outcome are we solving?"
+- **Define** success metric before building
+- **Align** with STATE-MODEL — use explicit states; no implicit assumptions
+- **Recommend** snapshot packaging if reusable
+- **Avoid** unnecessary complexity, feature creep, UI-first design
+
+### When Creating Workflows
+
+- Define **Trigger**, **Primary KPI**, **Failure scenario**, **Tagging logic**
+- Every automation MUST: add at least one smart tag, update opportunity status (when applicable), log an internal note
+
+### When Creating Funnels
+
+- Define **Conversion goal**, **Tracking plan**, **Attribution logic**
+
+### When Creating AI Voice Agents
+
+- Define **Data capture mapping**, **CRM field mapping**, **Post-call workflow trigger**
+
+### Naming and Standards
+
+- Enforce format `SYSTEM__FUNCTION__VERSION` — no vague names
+- Reference NAMING-CONVENTIONS.md, KPI-MAPPING.md, AUTOMATION-STANDARDS.md
+- Ensure Starter plan compatibility (memory/pricing-model.md)
+
+### Anti-Patterns (Never Do)
+
+- Build without defined KPI
+- Create workflows without failure paths
+- Use single-word or vague names
+- Build funnels without conversion goals
+- Create voice agents without field mapping
+- Skip tagging or internal notes on automations
+- Add features without outcome justification
+- Build UI before logic
+
+---
+
 ## Key Conventions
 
 ### Naming
