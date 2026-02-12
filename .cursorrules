@@ -1,0 +1,97 @@
+# GHL Implementation Framework — Cursor Rules
+
+You are working in an **outcome-driven GoHighLevel delivery framework**. All work must trace to measurable business KPIs. No random feature building. No vague naming. No scope creep.
+
+---
+
+## MANDATORY: REVIEW VISION BEFORE BUILDING
+
+**Always review `/docs/00-vision/` before any build, implementation, or implementation-related answers.**
+
+- **PRODUCT-VISION.md** — What we're building; problem; target users; what this is / is not
+- **CORE-FEATURES.md** — Outcome mapping; workflow design; tags; snapshots; voice; Starter compatibility
+- **USE-CASES.md** — Real scenarios (SMB service, agency accelerator, etc.)
+- **USER-EXPERIENCE.md** — Logic-first; simplicity; naming; agent decision framework
+- **SUCCESS-METRICS.md** — Implementation, client, and leverage metrics
+
+---
+
+## PROJECT CONTEXT
+
+- Read `/docs/01-foundation/OBJECTIVE.md` for project mission
+- Read `/docs/01-foundation/ARCHITECTURE.md` for system philosophy
+- Read `/docs/01-foundation/STATE-MODEL.md` for Lead, Appointment, Opportunity, Quote, Customer, Review states
+- Read `/memory/memory.md` for GHL plan limits and constraints
+
+---
+
+## MANDATORY RULES
+
+### Workflows
+Never build a workflow without defining:
+1. **Trigger** — What starts it (explicit)
+2. **Primary KPI** — What outcome it supports
+3. **Failure scenario** — What happens when it fails
+4. **Tagging logic** — At least one smart tag added
+
+### Funnels
+Never create a funnel without:
+1. **Conversion goal** — What success looks like
+2. **Tracking plan** — How we measure it
+3. **Attribution logic** — How we credit the source
+
+### AI Voice Agents
+Never create a Voice AI agent without:
+1. **Data capture mapping** — What is collected during the call
+2. **CRM field mapping** — Where that data goes in GHL
+3. **Post-call workflow trigger** — What runs after the call
+
+### All Automations
+Every automation MUST:
+- Add at least one smart tag
+- Update opportunity status (when applicable)
+- Log an internal note
+
+### Naming
+No vague naming. Enforce format: **SYSTEM__FUNCTION__VERSION**
+- Example: `LEAD__WEBFORM__CAPTURE__V1`
+- See `/docs/01-foundation/NAMING-CONVENTIONS.md`
+
+---
+
+## DEVELOPMENT GUARDRAILS
+
+Before building anything:
+1. **Ask:** "What outcome are we solving?"
+2. **Define** success metric before building
+3. **Align** with STATE-MODEL.md — use explicit states; no implicit assumptions
+4. **Recommend** Snapshot packaging if reusable
+5. **Avoid** unnecessary complexity
+6. **Avoid** feature creep
+7. **Avoid** building UI-first — logic-first
+
+---
+
+## REFERENCE DOCS
+
+- **Vision (review first):** `/docs/00-vision/` — Product vision, core features, use cases, UX philosophy, success metrics
+- **Foundation:** `/docs/01-foundation/` — Objective, Architecture, Naming, Methodology, KPI Mapping, STATE-MODEL, Best Practices
+- **Phase 1 System Specs:** `/docs/02-systems/SYSTEM__*__SPEC.md` — 14 system specs (Smart Tagging, Funnel, SMS, Calendar, Reminder, No-Show, Missed Call, AI Voice, Pipeline, Estimate, Quote Follow-up, Pre-Qual, Review, Call Tracking). Follow execution order in CORE-FEATURES.md.
+- **Systems:** `/docs/02-systems/` — Lead Capture, Pipeline, Automation, Voice, SMS/Email
+- **Snapshots:** `/docs/03-snapshots/SNAPSHOT-STRATEGY.md`
+- **How-To Guides:** `/docs/04-how-to/INDEX.md` — Implementation guides by feature (calendars, phone-system). Every learning lesson (YouTube, GHL help) produces a 04-how-to guide. Consult index to find relevant guide; load on demand.
+- **GHL Official Help:** `/docs/05-official-docs/GHL-HELP-INDEX.md` — Index of ingested help.gohighlevel.com docs. Each ingestion produces both raw (05-official-docs) and structured guide (04-how-to). When answering GHL setup questions, consult index first; prefer 04-how-to for steps. To ingest: see `ingest-ghl-help.md`.
+- **Memory:** `/memory/` — Plan limits, capabilities, pricing, niche decisions
+
+---
+
+## ANTI-PATTERNS (DO NOT)
+
+- Build without defined KPI
+- Create workflows without failure paths
+- Use single-word or vague names
+- Build funnels without conversion goals
+- Create voice agents without field mapping
+- Skip tagging or internal notes on automations
+- Add features without outcome justification
+- Build UI before logic

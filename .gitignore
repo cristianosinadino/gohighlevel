@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env / secrets
+.env
+.env.*
+*.key
+
+# Dependencies
+node_modules/
+
+# Build / output
+dist/
+build/
+*.log
